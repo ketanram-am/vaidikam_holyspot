@@ -1,29 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  LazyMotion,
-  domAnimation,
-  m,
-  useReducedMotion,
-} from "framer-motion";
+import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import {
   CaretLeftIcon,
   CaretRightIcon,
-  PauseIcon,
-  PlayIcon,
   XIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 /**
- * An autoplaying photograph showcase with temporary interaction pausing.
+ * A one-photo-at-a-time viewer with previous/next controls and swipe.
+ * Replaces an autoplaying marquee that rendered incorrectly in iOS Safari.
  */
 
 export type Photo = { src: string; alt: string; caption: string };
-type FilmStyle = CSSProperties & { "--pset-duration": string };
 
 export default function PhotoSet({
   photos,
@@ -33,32 +24,17 @@ export default function PhotoSet({
   /** Frame ratio. His photographs are 4:5; ceremony shots vary. */
   shape?: "portrait" | "landscape";
 }) {
+  const [index, setIndex] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
-  const [userPaused, setUserPaused] = useState(false);
-  const [interactionPaused, setInteractionPaused] = useState(false);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [loadTimedOut, setLoadTimedOut] = useState(false);
-  const [settledImages, setSettledImages] = useState<Set<string>>(
-    () => new Set()
-  );
-  const stageRef = useRef<HTMLDivElement>(null);
-  const settledCountRef = useRef(0);
-  const reducedMotion = useReducedMotion();
-  const reelCount = photos.length > 1 ? 2 : 1;
-  const expectedImages = photos.length * reelCount;
-  const allImagesSettled = settledImages.size >= expectedImages;
-  settledCountRef.current = settledImages.size;
+  const touchStartX = useRef<number | null>(null);
+  const swiped = useRef(false);
 
   const close = useCallback(() => setOpen(null), []);
-  const markImageSettled = useCallback((key: string) => {
-    setSettledImages((current) => {
-      if (current.has(key)) return current;
-      const next = new Set(current);
-      next.add(key);
-      return next;
-    });
-  }, []);
+  const step = useCallback(
+    (by: number) =>
+      setIndex((current) => (current + by + photos.length) % photos.length),
+    [photos.length]
+  );
   const stepLightbox = useCallback(
     (by: number) =>
       setOpen((current) =>
@@ -86,151 +62,97 @@ export default function PhotoSet({
       document.removeEventListener("keydown", onKey);
     };
   }, [open, close, stepLightbox]);
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || typeof IntersectionObserver === "undefined") {
-      setShouldLoad(true);
-      setIsVisible(true);
-      return;
-    }
-
-    const preloadObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setShouldLoad(true);
-        preloadObserver.disconnect();
-      },
-      { rootMargin: "600px 0px" }
-    );
-    const visibilityObserver = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting),
-      { threshold: 0.05 }
-    );
-
-    preloadObserver.observe(stage);
-    visibilityObserver.observe(stage);
-    return () => {
-      preloadObserver.disconnect();
-      visibilityObserver.disconnect();
-    };
-  }, []);
-  useEffect(() => {
-    if (!shouldLoad) return;
-
-    const timeout = window.setTimeout(() => {
-      if (settledCountRef.current >= expectedImages) return;
-      console.warn(
-        `Gallery loading timed out after ${settledCountRef.current} of ${expectedImages} images`
-      );
-      setLoadTimedOut(true);
-    }, 15000);
-
-    return () => window.clearTimeout(timeout);
-  }, [expectedImages, shouldLoad]);
 
   if (photos.length === 0) return null;
 
+  const photo = photos[index];
   const lightboxPhoto = open === null ? null : photos[open];
-  const reels = reelCount === 2 ? [0, 1] : [0];
-  const imagesReady = allImagesSettled || loadTimedOut;
-  const paused =
-    userPaused ||
-    interactionPaused ||
-    open !== null ||
-    reducedMotion === true ||
-    photos.length < 2 ||
-    !isVisible ||
-    !imagesReady;
-  const filmStyle: FilmStyle = {
-    "--pset-duration": `${Math.max(24, photos.length * 3.8)}s`,
-  };
+  const multiple = photos.length > 1;
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <div
-        className="pset"
-        data-shape={shape}
-        data-paused={paused}
-        style={filmStyle}
-      >
-        <div className="pset__stage" ref={stageRef}>
-          <div className="pset__track">
-            {reels.map((reel) => (
-              <div
-                key={reel}
-                className="pset__reel"
-                aria-hidden={reel === 1 ? "true" : undefined}
-              >
-                {photos.map((photo, index) => (
-                  <figure
-                    key={`${reel}-${index}-${photo.src}`}
-                    className="pset__card"
-                  >
-                    <button
-                      type="button"
-                      className="pset__button"
-                      tabIndex={reel === 0 ? 0 : -1}
-                      onFocus={() => setInteractionPaused(true)}
-                      onBlur={() => setInteractionPaused(false)}
-                      onPointerDown={() => setInteractionPaused(true)}
-                      onPointerUp={() => setInteractionPaused(false)}
-                      onPointerCancel={() => setInteractionPaused(false)}
-                      onPointerLeave={() => setInteractionPaused(false)}
-                      onClick={() => {
-                        setInteractionPaused(false);
-                        setOpen(index);
-                      }}
-                      aria-label={`View: ${photo.caption}`}
-                    >
-                      <Image
-                        src={photo.src}
-                        alt={reel === 0 ? photo.alt : ""}
-                        fill
-                        sizes="(max-width: 767px) 96vw, (max-width: 1210px) 28rem, (max-width: 1600px) 37vw, 37rem"
-                        className="pset__img"
-                        priority={reel === 0 && index === 0}
-                        loading={
-                          reel === 0 && index === 0
-                            ? undefined
-                            : shouldLoad
-                              ? "eager"
-                              : "lazy"
-                        }
-                        onLoad={() =>
-                          markImageSettled(`${reel}-${index}`)
-                        }
-                        onError={() => {
-                          console.error(
-                            `Gallery image failed to load: ${photo.src}`
-                          );
-                          markImageSettled(`${reel}-${index}`);
-                        }}
-                      />
-                      <span className="pset__shade" aria-hidden="true" />
-                      <span className="pset__caption">{photo.caption}</span>
-                    </button>
-                  </figure>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="pset" data-shape={shape}>
+        <figure
+          className="pset__card"
+          onTouchStart={(event) => {
+            touchStartX.current = event.touches[0].clientX;
+            swiped.current = false;
+          }}
+          onTouchEnd={(event) => {
+            if (touchStartX.current === null || !multiple) return;
+            const dx = event.changedTouches[0].clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(dx) > 40) {
+              swiped.current = true;
+              step(dx < 0 ? 1 : -1);
+            }
+          }}
+        >
+          <button
+            type="button"
+            className="pset__button"
+            onClick={() => {
+              if (swiped.current) {
+                swiped.current = false;
+                return;
+              }
+              setOpen(index);
+            }}
+            aria-label={`View larger: ${photo.caption}`}
+          >
+            <Image
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(max-width: 767px) 100vw, 56rem"
+              className="pset__img"
+              priority={index === 0}
+            />
+            <span className="pset__shade" aria-hidden="true" />
+            <span className="pset__caption">{photo.caption}</span>
+          </button>
+        </figure>
 
-        {photos.length > 1 && imagesReady && reducedMotion !== true && (
+        {multiple && (
           <div className="pset__controls">
             <button
               type="button"
-              className="pset__pause"
-              onClick={() => setUserPaused((value) => !value)}
-              aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
+              className="pset__nav"
+              onClick={() => step(-1)}
+              aria-label="Previous photograph"
             >
-              {userPaused ? (
-                <PlayIcon size={15} weight="fill" aria-hidden="true" />
-              ) : (
-                <PauseIcon size={15} weight="fill" aria-hidden="true" />
-              )}
-              {userPaused ? "Play" : "Pause"}
+              <CaretLeftIcon size={20} weight="bold" aria-hidden="true" />
             </button>
+            <span className="pset__count" aria-live="polite">
+              {index + 1} / {photos.length}
+            </span>
+            <button
+              type="button"
+              className="pset__nav"
+              onClick={() => step(1)}
+              aria-label="Next photograph"
+            >
+              <CaretRightIcon size={20} weight="bold" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        {/* Preload neighbours so next/previous feel instant. */}
+        {multiple && (
+          <div className="pset__preload" aria-hidden="true">
+            {[1, -1].map((by) => {
+              const p = photos[(index + by + photos.length) % photos.length];
+              return (
+                <Image
+                  key={p.src}
+                  src={p.src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 767px) 100vw, 56rem"
+                />
+              );
+            })}
           </div>
         )}
       </div>

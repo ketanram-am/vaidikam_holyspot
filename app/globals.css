@@ -254,25 +254,27 @@
   .brand-seal {
     display: block;
     flex: none;
-    width: 2.1rem;
-    height: 2.1rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
   .brand-wordmark {
     display: flex;
     flex-direction: column;
-    font-family: var(--font-newsreader);
-    font-variation-settings: "opsz" 48;
+    font-family: var(--font-cormorant);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1.3rem;
     line-height: 1;
-    letter-spacing: .005em;
+    letter-spacing: .1em;
+    text-transform: uppercase;
   }
 
   /* "Holyspot" is the second line and reads as a subtitle, so it is set in
      the sans face at label size rather than continuing the serif. */
   .brand-wordmark span:last-child {
-    margin-top: .22rem;
+    margin-top: .28rem;
+    padding-top: .28rem;
+    border-top: 1px solid rgba(178, 140, 87, .45);
     color: theme("colors.bronze");
     font-family: var(--font-jakarta);
     font-size: .5625rem;
@@ -283,12 +285,12 @@
 
   @media (min-width: 768px) {
     .brand-seal {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 2.9rem;
+      height: 2.9rem;
     }
 
     .brand-wordmark {
-      font-size: 1.2rem;
+      font-size: 1.45rem;
     }
   }
 
@@ -967,92 +969,38 @@
   /* --- Photograph showcase (PhotoSet) ----------------------------------- */
 
   .pset {
-    --pset-duration: 38s;
+    position: relative;
+    max-width: 56rem;
     margin-top: 1.75rem;
     margin-inline: auto;
   }
 
-  .pset__stage {
-    position: relative;
-    left: 50%;
-    width: 100vw;
-    overflow: hidden;
-    margin-left: -50vw;
-    padding-block: 1rem;
-    background: linear-gradient(90deg, rgba(116, 47, 39, .04), transparent 18% 82%, rgba(116, 47, 39, .04));
-    touch-action: pan-y;
-  }
-
-  .pset__stage::before,
-  .pset__stage::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    inset-block: 0;
-    width: max(1.25rem, 5vw);
-    pointer-events: none;
-  }
-
-  .pset__stage::before {
-    left: 0;
-    background: linear-gradient(90deg, rgba(231, 218, 198, .98), transparent);
-  }
-
-  .pset__stage::after {
-    right: 0;
-    background: linear-gradient(270deg, rgba(231, 218, 198, .98), transparent);
-  }
-
-  .pset__track {
-    display: flex;
-    width: max-content;
-  }
-
-  .pset[data-paused="true"] .pset__reel {
-    animation-play-state: paused;
-  }
-
-  .pset__reel {
-    display: flex;
-    flex: none;
-    gap: .75rem;
-    padding-right: .75rem;
-    animation: pset-film var(--pset-duration) linear infinite;
-    will-change: transform;
-  }
-
-  @keyframes pset-film {
-    to { transform: translate3d(-100%, 0, 0); }
-  }
-
   .pset__card {
     position: relative;
-    flex: 0 0 96vw;
+    width: 100%;
     overflow: hidden;
     border: 1px solid rgba(130, 87, 47, .3);
     border-radius: 3px;
     background: linear-gradient(135deg, #eadfc9, #d2b990);
     box-shadow: 0 20px 48px -32px rgba(45, 25, 14, .8);
+    touch-action: pan-y;
   }
 
+  .pset[data-shape="portrait"] { max-width: 30rem; }
   .pset[data-shape="portrait"] .pset__card { aspect-ratio: 4 / 5; }
   .pset[data-shape="landscape"] .pset__card { aspect-ratio: 4 / 3; }
 
   .pset__button {
-    position: relative;
+    position: absolute;
+    inset: 0;
     display: block;
-    height: 100%;
     width: 100%;
+    height: 100%;
     text-align: left;
     cursor: zoom-in;
   }
 
-  .pset__img {
-    object-fit: cover;
-    transition: transform 900ms var(--ease-out);
-  }
-
-  .pset__button:hover .pset__img { transform: scale(1.04); }
+  .pset__img { object-fit: cover; }
 
   .pset__shade {
     position: absolute;
@@ -1074,45 +1022,46 @@
   .pset__controls {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 1rem;
-    margin-top: .85rem;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1rem;
   }
 
-  .pset__pause {
+  .pset__nav {
     display: inline-flex;
     align-items: center;
-    gap: .4rem;
-    min-height: 40px;
-    padding-inline: .55rem;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid theme("colors.hairline");
+    border-radius: 999px;
+    color: theme("colors.maroon");
+    transition: background-color 200ms, color 200ms;
+  }
+
+  .pset__nav:hover { background: theme("colors.maroon"); color: theme("colors.ivory"); }
+
+  .pset__count {
+    min-width: 4rem;
     color: theme("colors.stone");
-    font-size: .6875rem;
+    font-size: .8125rem;
     font-weight: 600;
     letter-spacing: .1em;
-    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .pset__preload {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
   }
 
   @media (min-width: 768px) {
-    .pset { max-width: none; }
-    .pset__stage {
-      padding-block: 1.25rem;
-      border-block: 1px solid theme("colors.hairline");
-      background: rgba(252, 249, 243, .55);
-    }
-    .pset__stage::before {
-      background: linear-gradient(90deg, rgba(243, 235, 223, .98), transparent);
-    }
-    .pset__stage::after {
-      background: linear-gradient(270deg, rgba(243, 235, 223, .98), transparent);
-    }
-    .pset__reel { gap: 1rem; padding-right: 1rem; }
-    .pset__card { flex-basis: clamp(28rem, 37vw, 37rem); }
     .pset[data-shape="landscape"] .pset__card { aspect-ratio: 3 / 2; }
     .pset__caption { inset-inline: 1.25rem; bottom: 1.15rem; font-size: 1.05rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pset__reel { animation: none; }
   }
 
   /* --- Lightbox --------------------------------------------------------- */
@@ -2015,6 +1964,22 @@
     text-underline-offset: 3px;
   }
 
+  .foot__social { display: flex; gap: .5rem; }
+
+  .foot__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid theme("colors.hairline");
+    border-radius: 999px;
+    color: theme("colors.maroon");
+    transition: background-color 200ms, color 200ms;
+  }
+
+  .foot__social a:hover { background: theme("colors.maroon"); color: theme("colors.ivory"); }
+
   .foot__legal {
     padding-block: 1rem;
     border-top: 1px solid theme("colors.hairline");
@@ -2033,6 +1998,7 @@
 
     .foot__nav { justify-content: center; }
     .foot__contact { justify-content: flex-end; text-align: right; }
+    .foot__social { grid-column: 3; justify-content: flex-end; }
     .foot__legal { text-align: center; }
   }
 

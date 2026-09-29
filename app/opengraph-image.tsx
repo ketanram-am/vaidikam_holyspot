@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
-import YogaNarasimhaMark from "@/components/ui/YogaNarasimhaMark";
+import BrandMark from "@/components/ui/BrandMark";
 
 export const alt = `${site.name} — Sri Vaishnava Vedic practice`;
 export const size = { width: 1200, height: 630 };
@@ -26,10 +26,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <YogaNarasimhaMark
-            accentColor="#742F27"
-            style={{ width: 68, height: 68, color: "#805B38" }}
-          />
+          <BrandMark width={76} height={76} />
           <div style={{ fontSize: 34, color: "#742F27", letterSpacing: "0.01em" }}>
             {site.name}
           </div>

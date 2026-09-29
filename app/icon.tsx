@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import YogaNarasimhaMark from "@/components/ui/YogaNarasimhaMark";
+import BrandMark from "@/components/ui/BrandMark";
 
-export const size = { width: 32, height: 32 };
+export const size = { width: 48, height: 48 };
 export const contentType = "image/png";
 
 export default function Icon() {
@@ -15,12 +15,10 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          borderRadius: 10,
         }}
       >
-        <YogaNarasimhaMark
-          accentColor="#F8F4EC"
-          style={{ width: 27, height: 27, color: "#D7B980" }}
-        />
+        <BrandMark color="#F4EEE2" accentColor="#D7B980" width={40} height={40} />
       </div>
     ),
     { ...size }

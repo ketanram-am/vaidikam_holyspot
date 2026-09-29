@@ -16,7 +16,10 @@
  */
 
 export const site = {
-  name: "VAIDHIKAM",
+  /** Title case for search results; the header lockup sets it in capitals. */
+  name: "Vaidhikam Holyspot",
+  /** Spellings people search for, so Google ties them to this site. */
+  alternateNames: ["Vaidhikam", "Vaidhikam Holy Spot"],
   // Canonical origin. Set to the live domain before launch — metadata,
   // sitemap, and JSON-LD all derive absolute URLs from it.
   url: "https://vaidhikam.com",
@@ -29,6 +32,10 @@ export const site = {
     whatsapp: "+91 79752 33449" as string | null,
     phone: "+91 79752 33449" as string | null,
     email: "holyspot123@gmail.com" as string | null,
+  },
+  social: {
+    instagram: "https://www.instagram.com/vaidhikam_holyspot108/" as string | null,
+    facebook: "https://www.facebook.com/share/1CGgGZsH1x/" as string | null,
   },
 };
 

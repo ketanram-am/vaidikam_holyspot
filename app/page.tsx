@@ -7,12 +7,26 @@ import BandDivider from "@/components/ui/BandDivider";
 import { site, priest } from "@/content/site";
 import { categories } from "@/content/services";
 
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}#website`,
+  name: site.name,
+  alternateName: site.alternateNames,
+  url: site.url,
+  publisher: { "@id": `${site.url}#organisation` },
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${site.url}#organisation`,
   name: site.name,
+  alternateName: site.alternateNames,
   url: site.url,
+  logo: `${site.url}/logo.svg`,
+  image: `${site.url}/opengraph-image`,
+  sameAs: [site.social.instagram, site.social.facebook].filter(Boolean),
   description: site.promise,
   ...(site.contact.email ? { email: site.contact.email } : {}),
   ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
@@ -51,6 +65,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
       />
       <main id="main">
         <Hero />

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FacebookLogoIcon, InstagramLogoIcon } from "@phosphor-icons/react/dist/ssr";
 import BrandLockup from "@/components/ui/BrandLockup";
 import { site, priest, navGroups, priestNav } from "@/content/site";
 
@@ -10,6 +11,7 @@ import { site, priest, navGroups, priestNav } from "@/content/site";
  */
 export default function Footer() {
   const { email, phone, whatsapp } = site.contact;
+  const { instagram, facebook } = site.social;
   const year = 2026;
 
   return (
@@ -47,6 +49,21 @@ export default function Footer() {
             )}
             {phone && <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>}
             {email && <a href={`mailto:${email}`}>{email}</a>}
+          </div>
+        )}
+
+        {(instagram || facebook) && (
+          <div className="foot__social">
+            {instagram && (
+              <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <InstagramLogoIcon size={22} aria-hidden="true" />
+              </a>
+            )}
+            {facebook && (
+              <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <FacebookLogoIcon size={22} aria-hidden="true" />
+              </a>
+            )}
           </div>
         )}
       </div>

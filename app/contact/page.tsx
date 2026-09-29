@@ -1,6 +1,8 @@
 import {
   CalendarBlankIcon,
   EnvelopeSimpleIcon,
+  FacebookLogoIcon,
+  InstagramLogoIcon,
   MapPinIcon,
   PhoneIcon,
   WhatsappLogoIcon,
@@ -21,6 +23,7 @@ export const metadata = pageMetadata({
  */
 export default function ContactPage() {
   const { email, phone, whatsapp } = site.contact;
+  const { instagram, facebook } = site.social;
   const hasDirect = Boolean(email || phone || whatsapp);
 
   return (
@@ -74,6 +77,28 @@ export default function ContactPage() {
                     <span className="contact__channel-copy">
                       <strong>Email</strong>
                       <span>{email}</span>
+                    </span>
+                  </a>
+                </li>
+              )}
+              {instagram && (
+                <li className="contact__channel">
+                  <a href={instagram} target="_blank" rel="noopener noreferrer">
+                    <InstagramLogoIcon size={24} weight="duotone" aria-hidden="true" />
+                    <span className="contact__channel-copy">
+                      <strong>Instagram</strong>
+                      <span>@vaidhikam_holyspot108</span>
+                    </span>
+                  </a>
+                </li>
+              )}
+              {facebook && (
+                <li className="contact__channel">
+                  <a href={facebook} target="_blank" rel="noopener noreferrer">
+                    <FacebookLogoIcon size={24} weight="duotone" aria-hidden="true" />
+                    <span className="contact__channel-copy">
+                      <strong>Facebook</strong>
+                      <span>Vaidhikam Holyspot</span>
                     </span>
                   </a>
                 </li>

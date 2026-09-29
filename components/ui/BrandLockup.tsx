@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import YogaNarasimhaMark from "./YogaNarasimhaMark";
+import BrandMark from "./BrandMark";
 
 export default function BrandLockup({
   compact = false,
@@ -17,14 +17,15 @@ export default function BrandLockup({
       data-brand-lockup
     >
       <span className="brand-seal" aria-hidden="true">
-        <YogaNarasimhaMark
-          accentColor="#805B38"
+        <BrandMark
+          color={inverse ? "#F4EEE2" : "#742F27"}
+          accentColor={inverse ? "#D7B980" : "#B28C57"}
           className="h-full w-full"
         />
       </span>
       {!compact && (
         <span className="brand-wordmark">
-          <span>VAIDHIKAM</span>
+          <span>Vaidhikam</span>
           <span>Holyspot</span>
         </span>
       )}

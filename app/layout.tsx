@@ -64,6 +64,8 @@ export const metadata: Metadata = {
   description: site.promise,
   applicationName: site.name,
   keywords: [
+    "Vaidhikam",
+    "Vaidhikam Holyspot",
     "Vedic priest",
     "homa",
     "yagna",
