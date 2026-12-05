@@ -26,7 +26,7 @@ export default function AmuletsPage() {
       {/* 1 · Dark split hero */}
       <section aria-labelledby="amulet-title" className="surface-maroon page-top pb-16 md:pb-24">
         <div className="container-page grid items-center gap-10 md:grid-cols-2">
-          <Reveal>
+          <div>
             <p className="head__eyebrow" style={{ color: "#D7B980" }}>{amuletIntro.eyebrow}</p>
             <h1 id="amulet-title" className="font-display text-5xl leading-[1.02] text-ivory md:text-6xl">
               {amuletIntro.title}
@@ -34,10 +34,10 @@ export default function AmuletsPage() {
             <p className="mt-5 max-w-xl text-lg text-ivory/85">{amuletIntro.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#order" className="btn btn-gold">Enquire about an amulet</a>
-              <a href="#tradition" className="btn btn-ghost" style={{ color: "#F4EEE2", borderColor: "rgba(244,238,226,.5)" }}>Learn more</a>
+              <a href="#tradition" className="btn" style={{ color: "#F4EEE2", border: "1px solid rgba(244,238,226,.7)", background: "transparent" }}>Learn more</a>
             </div>
-          </Reveal>
-          <Reveal>
+          </div>
+          <div>
             <Image
               src="/images/amulets/amulet-tradition.webp"
               alt="A silver kavacha amulet engraved with Sanskrit, lit by a warm glow"
@@ -46,7 +46,7 @@ export default function AmuletsPage() {
               priority
               className="w-full rounded-[2rem] object-cover shadow-2xl"
             />
-          </Reveal>
+          </div>
         </div>
       </section>
 
