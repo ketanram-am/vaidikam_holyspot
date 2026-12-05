@@ -24,19 +24,19 @@ export const kavachas = [
     name: "Śrī Sudarśana Nṛsiṁha Kavaca",
     kind: "Fire amulet",
     text: "Protects and strengthens your personality, and gently eases blockages in personal life.",
-    image: "/images/art/narasimha.webp",
+    image: "/images/amulets/fire.webp",
   },
   {
     name: "Śrī Aghora Nṛsiṁha Kavaca",
     kind: "Light amulet",
     text: "Guards against negative influences such as curses or black magic, and steadies your personal energy and sense of security.",
-    image: "/images/temple/srirangam-hall.jpg",
+    image: "/images/amulets/light.webp",
   },
   {
     name: "Śrī Nṛsiṁha Mahā Mṛtyuñjaya Kavaca",
     kind: "Health amulet",
     text: "A companion for physical and mental wellbeing — supporting inner centre, peace, balance and joy in living.",
-    image: "/images/priest/karpura-aarti.jpg",
+    image: "/images/amulets/health.webp",
   },
 ];
 
