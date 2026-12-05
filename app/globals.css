@@ -269,20 +269,6 @@
     text-transform: uppercase;
   }
 
-  /* "Holyspot" is the second line and reads as a subtitle, so it is set in
-     the sans face at label size rather than continuing the serif. */
-  .brand-wordmark span:last-child {
-    margin-top: .28rem;
-    padding-top: .28rem;
-    border-top: 1px solid rgba(178, 140, 87, .45);
-    color: theme("colors.bronze");
-    font-family: var(--font-jakarta);
-    font-size: .5625rem;
-    font-weight: 600;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-  }
-
   @media (min-width: 768px) {
     .brand-seal {
       width: 2.9rem;

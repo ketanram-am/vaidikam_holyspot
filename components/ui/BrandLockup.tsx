@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import BrandMark from "./BrandMark";
+import Image from "next/image";
 
 export default function BrandLockup({
   compact = false,
@@ -17,16 +17,17 @@ export default function BrandLockup({
       data-brand-lockup
     >
       <span className="brand-seal" aria-hidden="true">
-        <BrandMark
-          color={inverse ? "#F4EEE2" : "#742F27"}
-          accentColor={inverse ? "#D7B980" : "#B28C57"}
-          className="h-full w-full"
+        <Image
+          src="/images/marks/vaidhikam-emblem.webp"
+          alt=""
+          width={96}
+          height={96}
+          className="h-full w-full rounded-full object-cover"
         />
       </span>
       {!compact && (
         <span className="brand-wordmark">
           <span>Vaidhikam</span>
-          <span>Holyspot</span>
         </span>
       )}
     </Link>

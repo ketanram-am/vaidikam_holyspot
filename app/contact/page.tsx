@@ -98,7 +98,7 @@ export default function ContactPage() {
                     <FacebookLogoIcon size={24} weight="duotone" aria-hidden="true" />
                     <span className="contact__channel-copy">
                       <strong>Facebook</strong>
-                      <span>Vaidhikam Holyspot</span>
+                      <span>Vaidhikam</span>
                     </span>
                   </a>
                 </li>

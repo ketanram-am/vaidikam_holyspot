@@ -8,6 +8,7 @@ const paths = [
   "/contact",
   "/services",
   "/consultation",
+  "/amulets",
   "/homas",
   "/pujas",
   "/samskaras",

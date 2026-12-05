@@ -24,7 +24,7 @@ const jsonLd = {
   name: site.name,
   alternateName: site.alternateNames,
   url: site.url,
-  logo: `${site.url}/logo.svg`,
+  logo: `${site.url}/logo.png`,
   image: `${site.url}/opengraph-image`,
   sameAs: [site.social.instagram, site.social.facebook].filter(Boolean),
   description: site.promise,

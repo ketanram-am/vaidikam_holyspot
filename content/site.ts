@@ -17,9 +17,9 @@
 
 export const site = {
   /** Title case for search results; the header lockup sets it in capitals. */
-  name: "Vaidhikam Holyspot",
+  name: "Vaidhikam",
   /** Spellings people search for, so Google ties them to this site. */
-  alternateNames: ["Vaidhikam", "Vaidhikam Holy Spot"],
+  alternateNames: ["Vaidhikam Holyspot", "Vaidikam"],
   // Canonical origin. Set to the live domain before launch — metadata,
   // sitemap, and JSON-LD all derive absolute URLs from it.
   url: "https://vaidhikam.com",
@@ -260,6 +260,7 @@ export const navGroups = [
       { href: "/pujas", label: "Pujas", description: "Worship" },
       { href: "/samskaras", label: "Samskaras", description: "Life-cycle rites" },
       { href: "/consultation", label: "Consultation", description: "Astrology & vastu" },
+      { href: "/amulets", label: "Amulets", description: "Kavacha protection" },
     ],
   },
 ];

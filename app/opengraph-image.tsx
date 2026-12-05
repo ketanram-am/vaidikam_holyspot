@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
-import BrandMark from "@/components/ui/BrandMark";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
 export const alt = `${site.name} — Sri Vaishnava Vedic practice`;
 export const size = { width: 1200, height: 630 };
@@ -10,7 +11,9 @@ export const contentType = "image/png";
  * Generated rather than shipped as a static asset, so the share card can never
  * fall out of sync with the site name or promise.
  */
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const logo = await readFile(path.join(process.cwd(), "public/logo.png"));
+  const src = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -26,7 +29,8 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <BrandMark width={76} height={76} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} width={96} height={96} alt="" style={{ borderRadius: 48 }} />
           <div style={{ fontSize: 34, color: "#742F27", letterSpacing: "0.01em" }}>
             {site.name}
           </div>
